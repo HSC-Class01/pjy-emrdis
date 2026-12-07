@@ -1,5 +1,7 @@
 name: Weekly data pipeline
 on:
+  push:
+    branches: [main, master]
   workflow_dispatch:
   schedule:
     - cron: "17 18 * * 0"
@@ -14,16 +16,23 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: Validate configured data sources
+      - name: Collect configured KOSIS statistics
         env:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-          KAMIS_API_KEY: ${{ secrets.KAMIS_API_KEY }}\n          KOSIS_ORG_ID: ${{ secrets.KOSIS_ORG_ID }}\n          KOSIS_STAT_TABLE_ID: ${{ secrets.KOSIS_STAT_TABLE_ID }}\n          KOSIS_ITEM_CODE: ${{ secrets.KOSIS_ITEM_CODE }}\n          KOSIS_OBJ_L1: ${{ secrets.KOSIS_OBJ_L1 }}\n          KOSIS_PRD_SE: ${{ secrets.KOSIS_PRD_SE }}\n          KOSIS_START_PRD_DE: ${{ secrets.KOSIS_START_PRD_DE }}\n          KOSIS_END_PRD_DE: ${{ secrets.KOSIS_END_PRD_DE }}
+          KAMIS_API_KEY: ${{ secrets.KAMIS_API_KEY }}
+          KOSIS_ORG_ID: ${{ secrets.KOSIS_ORG_ID }}
+          KOSIS_STAT_TABLE_ID: ${{ secrets.KOSIS_STAT_TABLE_ID }}
+          KOSIS_ITEM_CODE: ${{ secrets.KOSIS_ITEM_CODE }}
+          KOSIS_OBJ_L1: ${{ secrets.KOSIS_OBJ_L1 }}
+          KOSIS_PRD_SE: ${{ secrets.KOSIS_PRD_SE }}
+          KOSIS_START_PRD_DE: ${{ secrets.KOSIS_START_PRD_DE }}
+          KOSIS_END_PRD_DE: ${{ secrets.KOSIS_END_PRD_DE }}
         run: python src/collect.py
-      - name: Commit updated status if changed
+      - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
-          git diff --cached --quiet || (git commit -m "chore: weekly data refresh" && git push)
+          git diff --cached --quiet || (git commit -m "chore: refresh public statistics" && git push)
