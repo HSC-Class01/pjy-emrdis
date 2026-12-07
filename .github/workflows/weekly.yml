@@ -29,6 +29,13 @@ jobs:
           KOSIS_PRD_SE: ${{ secrets.KOSIS_PRD_SE }}
           KOSIS_START_PRD_DE: ${{ secrets.KOSIS_START_PRD_DE }}
           KOSIS_END_PRD_DE: ${{ secrets.KOSIS_END_PRD_DE }}
+          KOSIS_BIGDATA_USER_STATS_ID: ${{ secrets.KOSIS_BIGDATA_USER_STATS_ID }}
+          KOSIS_BIGDATA_TYPE: ${{ secrets.KOSIS_BIGDATA_TYPE }}
+          KOSIS_BIGDATA_FORMAT: ${{ secrets.KOSIS_BIGDATA_FORMAT }}
+          KOSIS_BIGDATA_PRD_SE: ${{ secrets.KOSIS_BIGDATA_PRD_SE }}
+          KOSIS_BIGDATA_START_PRD_DE: ${{ secrets.KOSIS_BIGDATA_START_PRD_DE }}
+          KOSIS_BIGDATA_END_PRD_DE: ${{ secrets.KOSIS_BIGDATA_END_PRD_DE }}
+          KOSIS_BIGDATA_NEW_EST_PRD_CNT: ${{ secrets.KOSIS_BIGDATA_NEW_EST_PRD_CNT }}
         run: python src/collect.py
       - name: Commit updated data
         run: |
