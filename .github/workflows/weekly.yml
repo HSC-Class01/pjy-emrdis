@@ -19,7 +19,7 @@ jobs:
           KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
           DATA_GO_KR_SERVICE_KEY: ${{ secrets.DATA_GO_KR_SERVICE_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
-          KAMIS_API_KEY: ${{ secrets.KAMIS_API_KEY }}
+          KAMIS_API_KEY: ${{ secrets.KAMIS_API_KEY }}\n          KOSIS_ORG_ID: ${{ secrets.KOSIS_ORG_ID }}\n          KOSIS_STAT_TABLE_ID: ${{ secrets.KOSIS_STAT_TABLE_ID }}\n          KOSIS_ITEM_CODE: ${{ secrets.KOSIS_ITEM_CODE }}\n          KOSIS_OBJ_L1: ${{ secrets.KOSIS_OBJ_L1 }}\n          KOSIS_PRD_SE: ${{ secrets.KOSIS_PRD_SE }}\n          KOSIS_START_PRD_DE: ${{ secrets.KOSIS_START_PRD_DE }}\n          KOSIS_END_PRD_DE: ${{ secrets.KOSIS_END_PRD_DE }}
         run: python src/collect.py
       - name: Commit updated status if changed
         run: |
